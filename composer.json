@@ -9,7 +9,6 @@
         "ext-json": "*",
         "expalmer/php-bad-words": "dev-master",
         "laravel/lumen-framework": "^6.0",
-        "league/flysystem": "^1.0",
         "vladimir-yuldashev/laravel-queue-rabbitmq": "^9.1"
     },
     "require-dev": {

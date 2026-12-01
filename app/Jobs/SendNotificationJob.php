@@ -4,7 +4,6 @@ namespace App\Jobs;
 
 use App\Entity\Product;
 use App\Entity\ProductReview;
-use Illuminate\Support\Facades\Storage;
 
 class SendNotificationJob extends Job
 {
@@ -84,7 +83,14 @@ class SendNotificationJob extends Job
             ' has been ' . $status[$data['status']] .
             ' by the system.';
 
-        Storage::disk('local')
-            ->put($data['productReviewId'] . 'reviewMail.txt', $mailText);
+        $directory = storage_path('app');
+        if (!is_dir($directory) && !mkdir($directory, 0755, true) && !is_dir($directory)) {
+            throw new \RuntimeException('Cannot create directory: ' . $directory);
+        }
+
+        $fileName = (int) $data['productReviewId'] . 'reviewMail.txt';
+        if (file_put_contents($directory . DIRECTORY_SEPARATOR . $fileName, $mailText) === false) {
+            throw new \RuntimeException('Cannot write notification file: ' . $fileName);
+        }
     }
 }
